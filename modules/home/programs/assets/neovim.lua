@@ -92,6 +92,12 @@ vim.lsp.config.clangd = {
   root_markers = { 'compile_commands.json', 'compile_flags.txt', '.git' },
 }
 
+vim.lsp.config.ruby_lsp = {
+  cmd = { 'ruby-lsp' },
+  filetypes = { 'ruby' },
+  root_markers = { 'Gemfile', '.git' },
+}
+
 local lsp_executables = {
   nil_ls = 'nil',
   pyright = 'pyright-langserver',
@@ -99,6 +105,7 @@ local lsp_executables = {
   gopls = 'gopls',
   tsserver = 'typescript-language-server',
   clangd = 'clangd',
+  ruby_lsp = 'ruby-lsp',
 }
 
 for server, cmd in pairs(lsp_executables) do
