@@ -2,6 +2,7 @@ config: {
   imports = [
     ./hypr.nix
     ./hyprland.nix
+    ./niri.nix
     ./hyprlock.nix
     ./wayle.nix
 #    ./hyprpanel.nix

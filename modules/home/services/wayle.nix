@@ -6,13 +6,13 @@
     "SA-PowerTower"  = [ "cpu" "volume" "network" "bluetooth" "notifications" ];
   };
 in {
-  # imports = [ ./wayle-styling.nix ];
   services.wayle = {
     enable = true;
     autoInstallDependencies = true;
     settings = {
       bar = {
         location = "top";
+        layer = "top";
         rounding = "md";
         scale = 0.65;
         inset-edge = 0.35;
@@ -27,7 +27,7 @@ in {
         layout = [
           {
             monitor = "*";
-            left   = [ "dashboard" "hyprland-workspaces" "systray" ] ++ (if hostname == "SA-Framework12" then [ "separator" ] else []);
+            left   = [ "dashboard" "niri-workspaces" "hyprland-workspaces" "systray" ] ++ (if hostname == "SA-Framework12" then [ "separator" ] else []);
             center = [ "clock" "weather" ];
             right  = rightBarLayouts.${hostname} or [ "cpu" "volume" "network" "bluetooth" "notifications" ];
           }
@@ -56,6 +56,11 @@ in {
           active-indicator  = "background";
           workspace-padding = 0.9;
           show-special = false;
+        };
+        "niri-workspaces" = {
+          label-strategy    = "index";
+          active-indicator  = "background";
+          workspace-padding = 0.9;
         };
         clock.format = "%a %b %d -- %I:%M %p";
         weather = {
@@ -96,7 +101,7 @@ in {
           icon-bg-color = "accent";
           label-color  = "accent";
         };
-        notification = {
+        notifications = {
           border-color  = "accent";
           icon-bg-color = "accent";
           label-color   = "accent";
@@ -120,7 +125,7 @@ in {
         };
         dashboard = {
           icon-bg-color = "#7AA2F7";
-          dropdown-logout-command = "uwsm stop";
+          dropdown-logout-command = "case \"$XDG_CURRENT_DESKTOP\" in niri) niri msg action quit ;; Hyprland) uwsm stop 2>/dev/null || hyprctl dispatch exit ;; esac";
         };
       };
     };

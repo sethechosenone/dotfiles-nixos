@@ -4,6 +4,7 @@
       enable = true; # this will allow us to actually log into a hyprland session
       withUWSM = true;
     };
+    niri.enable = true;
     zsh.enable = true; # this is also mentioned in the home-manager config, but it yells at you if this does not exist outside of it
     git.enable = true;
     zoom-us.enable = true;

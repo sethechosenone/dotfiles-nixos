@@ -1,4 +1,6 @@
-{
+{ config, ... }: let
+  radius = "8px";
+in {
   programs.wofi = {
     enable = true;
     settings = {
@@ -10,21 +12,27 @@
       key_expand = "Tab";
     };
     style = ''
-      #window,
-      #outer-box {
-        border-radius: 15px;
-        transition: none;
+      #window {
+        background-color: transparent;
       }
-      #scroll { border-radius: 15px; }
+      #outer-box {
+        background-color: #${config.lib.stylix.colors.base00};
+        border-radius: ${radius};
+        transition: none;
+        padding-bottom: ${radius};
+      }
+      #scroll { border-radius: ${radius}; }
       #input {
-        border-radius: 15px;
+        border-radius: ${radius};
         border-width: 0;
         margin: 10px 5px;
       }
       #entry:selected { padding: 0.5em; }
       #entry:unselected { padding: 0.5em; }
+      /* GTK3 draws a dotted focus outline on the selected row */
+      #entry { outline: none; }
       #entry > image { padding: 2px; }
-      expander > list { border-radius: 15px; }
+      expander > list { border-radius: ${radius}; }
     '';
   };
 }

@@ -3,7 +3,7 @@
     ./kitty.nix
     ./neovim.nix
     ./claude-code.nix
-#    ./wofi.nix
+    ./wofi.nix
     ./firefox.nix
 #    ./vscode.nix
     ./discord.nix

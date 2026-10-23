@@ -1,4 +1,4 @@
-{
+{ pkgs, ... }: {
   programs.kitty = {
     enable = true;
     keybindings = {
@@ -14,6 +14,7 @@
       cursor_blink_interval = "0.2";
       cursor_stop_blinking_after = 0;
       confirm_os_window_close = 2;
+      bell_path = "${pkgs.sound-theme-freedesktop}/share/sounds/freedesktop/stereo/dialog-warning.oga";
     };
   };
 }
