@@ -1,4 +1,4 @@
-{ config, ... }: let
+{ ... }: let
   radius = "8px";
 in {
   programs.wofi = {
@@ -16,7 +16,6 @@ in {
         background-color: transparent;
       }
       #outer-box {
-        background-color: #${config.lib.stylix.colors.base00};
         border-radius: ${radius};
         transition: none;
         padding-bottom: ${radius};

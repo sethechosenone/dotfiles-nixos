@@ -76,6 +76,9 @@ in {
         "Mod+Shift+Up".move-window-up = {};
         "Mod+Shift+Down".move-window-down = {};
 
+        "Mod+Shift+Alt+Up".move-column-to-workspace-up = {};
+        "Mod+Shift+Alt+Down".move-column-to-workspace-down = {};
+
         # niri has no submaps, so resizing lives directly on Mod+Ctrl+arrows
         "Mod+Ctrl+Right".set-column-width = "+10";
         "Mod+Ctrl+Left".set-column-width = "-10";

@@ -6,9 +6,12 @@
   imports = [ ./hardware-configuration.nix ];
   networking.hostName = "SA-Framework12";
   hardware.sensor.iio.enable = true;
-  programs.iio-hyprland.enable = true;
   boot.kernelModules = [ "uinput" ];
   services = {
+    iio-niri = {
+      enable = true;
+      extraArgs = [ "--monitor" "eDP-1" ];
+    };
     udev.extraRules = ''
       KERNEL=="uinput", MODE="0660", GROUP="input"
     '';
