@@ -183,7 +183,7 @@
       wget  meson  wayland-protocols  wayland-utils  wl-clipboard  wlroots  #wf-recorder
       pavucontrol  pamixer  man-pages  man-pages-posix  brightnessctl  glib  sl  sbctl
       file  usbutils  mpv  imv  ripgrep  rdap  dig  nautilus  android-tools  tio  jq
-      dmidecode  i2c-tools  zip  unzip  tpm2-tools  sops  age
+      dmidecode  i2c-tools  zip  unzip  tpm2-tools  sops  age  comma
     ];
     sessionVariables = {
       NIXOS_OZONE_WL = "1";

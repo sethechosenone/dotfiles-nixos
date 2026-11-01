@@ -13,6 +13,7 @@
     gdk-pixbuf.modulePackages = with pkgs; [ librsvg ];
     ghidra.enable = true;
     screen.enable = true;
+    nix-index.enable = true;
     wireshark = {
       enable = true;
       package = pkgs.wireshark;

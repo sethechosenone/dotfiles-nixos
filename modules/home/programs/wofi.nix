@@ -1,5 +1,6 @@
-{ ... }: let
+{ config, ... }: let
   radius = "8px";
+  colors = config.lib.stylix.colors;
 in {
   programs.wofi = {
     enable = true;
@@ -16,8 +17,8 @@ in {
         background-color: transparent;
       }
       #outer-box {
+        background-color: #${colors.base00};
         border-radius: ${radius};
-        transition: none;
         padding-bottom: ${radius};
       }
       #scroll { border-radius: ${radius}; }
