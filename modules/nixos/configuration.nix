@@ -158,7 +158,7 @@
         "i2c"
       ];
       packages = with pkgs; [
-        tree  hyprland-qtutils  hyprpicker  hyprsysteminfo  dconf  nixpkgs-fmt
+        tree  hyprpicker  hyprsysteminfo  dconf  nixpkgs-fmt
         nmap  metasploit  onlykey  onlykey-cli  onlykey-agent
         protonmail-desktop proton-vpn  libreoffice  signal-desktop
       ];

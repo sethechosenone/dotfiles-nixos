@@ -1,6 +1,18 @@
 { ... }:
 {
   nixpkgs.overlays = [
+    # wayle 0.7.1's package.nix links against system sqlite (rusqlite) but
+    # omits `sqlite` from buildInputs, so the linker can't find -lsqlite3.
+    # Fixed upstream in nixpkgs commit 41ae85827bcddee6c26b79e8b0f6090bf7a3da7f
+    # ("wayle: use system sqlite", 2026-11-07), but that's newer than our
+    # nixos-unstable channel snapshot. Remove this overlay once the channel
+    # catches up.
+    (final: prev: {
+      wayle = prev.wayle.overrideAttrs (old: {
+        buildInputs = old.buildInputs ++ [ final.sqlite ];
+      });
+    })
+
     # wf-recorder 0.6.0 uses the deprecated AVCodec.sample_fmts field directly,
     # which ffmpeg 9 (now the nixpkgs default) removed outright. ffmpeg 7/8 still
     # carry it (deprecated but present), so build wf-recorder against ffmpeg_7
