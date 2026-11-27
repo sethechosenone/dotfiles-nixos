@@ -1,5 +1,6 @@
 { osConfig, lib, pkgs, ... }: let
   hostname = osConfig.networking.hostName or "unknown";
+  hyprgrassEnable = false;
   monitorConfig = {
     "SA-PowerTower" = [
       "DP-6, 3840x2160@144, 0x0, 1.5"
@@ -11,7 +12,7 @@
 in {
   wayland.windowManager.hyprland = {
     enable = true;
-    plugins = lib.optionals (builtins.elem hostname [ "SA-Framework12" "SA-PowerTower" ]) [ pkgs.hyprlandPlugins.hyprgrass ];
+    plugins = lib.optionals (hyprgrassEnable && builtins.elem hostname [ "SA-Framework12" "SA-PowerTower" ]) [ pkgs.hyprlandPlugins.hyprgrass ];
     settings = {
       monitor = monitorConfig.${hostname} or "eDP-1, 2560x1600@165, auto, 1.25";
       "$terminal" = "kitty";
@@ -149,7 +150,7 @@ in {
               in "${toString ws}, monitor:${primaryMonitor}"
             ) 9)
           else [];
-      hyprgrass-bind = lib.optionals (builtins.elem hostname [ "SA-Framework12" "SA-PowerTower" ]) [
+      hyprgrass-bind = lib.optionals (hyprgrassEnable && builtins.elem hostname [ "SA-Framework12" "SA-PowerTower" ]) [
         ", swipe:3:r, workspace, e-1"
         ", swipe:3:l, workspace, e+1"
         ", swipe:3:u, fullscreen, 0"
@@ -160,7 +161,7 @@ in {
         ", swipe:4:u, exec, wvkbd-mobintl"
         ", swipe:4:d, exec, pkill wvkbd-mobintl"
       ];
-      "plugin:touch_gestures" = lib.mkIf (builtins.elem hostname [ "SA-Framework12" "SA-PowerTower" ]) {
+      "plugin:touch_gestures" = lib.mkIf (hyprgrassEnable && builtins.elem hostname [ "SA-Framework12" "SA-PowerTower" ]) {
         sensitivity = if hostname == "SA-Framework12" then 6.0 else 8.0;
       };
       misc = {
