@@ -93,7 +93,6 @@
       "drm.panic_screen=qr_code"
       "init_on_free=1"
       "init_on_alloc=1"
-      "lockdown=confidentiality"
       "rd.systemd.show_status=true"
     ];
     secure-efi-shell = {
