@@ -570,11 +570,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1768445599,
-        "narHash": "sha256-1JvAvrY3nQHAiz4tF7VbR7P6b9W4lHt+6Sx9Xq8YQJ4=",
+        "lastModified": 1795823947,
+        "narHash": "sha256-de7m3TvmhzkDJSHBE9Tfn9tIYgmKRm0x14+L5ZpPxk0=",
         "owner": "sethechosenone",
         "repo": "openrgb-effects",
-        "rev": "5d6ed54f2573c3bc5440849f0a0bea7e02f11fb4",
+        "rev": "974fb139c323477ef5821eccad27e9def5de30c8",
         "type": "github"
       },
       "original": {

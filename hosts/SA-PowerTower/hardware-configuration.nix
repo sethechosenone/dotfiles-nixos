@@ -10,7 +10,30 @@
     extraModprobeConfig = "options kvmfr static_size_mb=32";
     extraModulePackages = with config.boot.kernelPackages; [
       kvmfr
-      vendor-reset
+      # vendor-reset's installPhase manually copies vendor-reset.ko with
+      # `install -D` instead of running `make modules_install` (unlike
+      # e.g. kvmfr, which does). Kernel module signing (kmodigest) only
+      # fires during modules_install, so vendor-reset.ko never gets
+      # signed/stripped and never gets a vendor-reset.ko.cer. The
+      # aggregator that merges extraModulePackages into one /lib/modules
+      # tree then fails with "cat: kernel/drivers/misc/vendor-reset.ko.cer:
+      # No such file or directory" (exit 123). Fix: install the same way
+      # kvmfr does, through the kernel's own modules_install target, so it
+      # goes through the normal sign/strip/compress pipeline.
+      # Remove this override once fixed upstream in nixpkgs.
+      (vendor-reset.overrideAttrs (old: {
+        installPhase = null;
+        makeFlags = old.makeFlags ++ [
+          "INSTALL_MOD_PATH=${placeholder "out"}"
+          "INSTALL_MOD_DIR=kernel/drivers/misc"
+        ];
+        installFlags = [
+          "-C"
+          "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+          "M=$(PWD)"
+        ];
+        installTargets = [ "modules_install" ];
+      }))
     ];
     tmp.useTmpfs = true;
   };
