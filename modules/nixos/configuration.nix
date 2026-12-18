@@ -102,9 +102,17 @@
     plymouth.enable = true;
   };
 
-  networking.networkmanager = {
-    enable = true;
-    plugins = with pkgs; [ networkmanager-openvpn ];
+  networking = {
+    networkmanager = {
+      enable = true;
+      plugins = with pkgs; [ networkmanager-openvpn ];
+    };
+    nat = {
+      enable = true;
+      internalInterfaces = [ "enp193s0f3u2u2" ];
+      externalInterface = "wlp1s0";
+    };
+    firewall.trustedInterfaces = [ "enp193s0f3u2u2" ];
   };
 
   time.timeZone = "America/New_York";
@@ -151,7 +159,7 @@
       initialPassword = "change-me-after-install!"; # change this after first login!
       extraGroups = [
         "wheel"  "video"  "audio"  "networkmanager"
-        "lp"  "scanner"  "libvirtd"  "docker"
+        "lp"  "scanner"  "libvirtd"  "dialout"
         "adbusers"  "wireshark"  "kvm"  "tss"  "input"
       ] ++ lib.optionals (config.networking.hostName == "SA-PowerTower") [
         "i2c"
