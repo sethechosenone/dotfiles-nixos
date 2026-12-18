@@ -1,24 +1,24 @@
 { pkgs, config, lib, ... }: {
   nixpkgs.overlays = [
     (final: prev: {
-      openrgb-unstable = prev.openrgb.overrideAttrs (oldAttrs: {
-        version = "unstable-git";
-        src = prev.fetchFromGitHub {
-          owner = "CalcProgrammer1";
-          repo = "OpenRGB";
-          rev = "master";
-          hash = "sha256-XhDDQODuuwo6aDPWEhXMd1fF9Y3MRodGwX70bXwiA78=";
-        };
-        patches = [];
-        postPatch = "patchShebangs scripts/build-udev-rules.sh";
-        postInstall = (oldAttrs.postInstall or "") + ''
-          if [ -f $out/lib/udev/rules.d/60-openrgb.rules ]; then
-            substituteInPlace $out/lib/udev/rules.d/60-openrgb.rules \
-              --replace-fail '/usr/bin/env' '${pkgs.coreutils}/bin/env' \
-              --replace-quiet '/bin/sh' '${pkgs.bash}/bin/sh'
-          fi
-        '';
-      });
+#      openrgb-unstable = prev.openrgb.overrideAttrs (oldAttrs: {
+#        version = "unstable-git";
+#        src = prev.fetchFromGitHub {
+#          owner = "CalcProgrammer1";
+#          repo = "OpenRGB";
+#          rev = "master";
+#          hash = "sha256-XhDDQODuuwo6aDPWEhXMd1fF9Y3MRodGwX70bXwiA78=";
+#        };
+#        patches = [];
+#        postPatch = "patchShebangs scripts/build-udev-rules.sh";
+#        postInstall = (oldAttrs.postInstall or "") + ''
+#          if [ -f $out/lib/udev/rules.d/60-openrgb.rules ]; then
+#            substituteInPlace $out/lib/udev/rules.d/60-openrgb.rules \
+#              --replace-fail '/usr/bin/env' '${pkgs.coreutils}/bin/env' \
+#              --replace-quiet '/bin/sh' '${pkgs.bash}/bin/sh'
+#          fi
+#        '';
+#      });
     })
     (final: prev:
     let
@@ -99,7 +99,6 @@
       deepcool-digital-linux.enable = true;
       openrgb = {
         enable = true;
-        package = pkgs.openrgb-unstable;
         motherboard = "amd";
       };
     };

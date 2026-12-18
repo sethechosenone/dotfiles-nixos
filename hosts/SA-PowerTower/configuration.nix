@@ -33,7 +33,7 @@
   };
   environment.systemPackages = with pkgs; [
     looking-glass-client
-    openrgb-unstable
+    openrgb
     mangohud
     goverlay
     protonup-qt
