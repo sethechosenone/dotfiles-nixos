@@ -100,6 +100,7 @@
       addBootEntry = false; # we're doing it ourselves
     };
     plymouth.enable = true;
+    extraModprobeConfig = "options cfg80211 ieee80211_regdom=\"US\"";
   };
 
   networking = {
@@ -109,10 +110,16 @@
     };
     nat = {
       enable = true;
-      internalInterfaces = [ "enp193s0f3u2u2" ];
+      internalInterfaces = [ "enp193s0f3u2u2" "wlp193s0f3u2u2" ];
       externalInterface = "wlp1s0";
     };
-    firewall.trustedInterfaces = [ "enp193s0f3u2u2" ];
+    firewall = {
+      trustedInterfaces = [ "enp193s0f3u2u2" ];
+      interfaces."wlp193s0f3u2u2" = {
+        allowedUDPPorts = [ 53 67 ];
+        allowedTCPPorts = [ 53 ];
+      };
+    };
   };
 
   time.timeZone = "America/New_York";
@@ -143,6 +150,7 @@
   };
 
   hardware = {
+    wirelessRegulatoryDatabase = true;
     graphics.enable = true;
     bluetooth.enable = true;
     sane = {
@@ -190,7 +198,7 @@
       wget  meson  wayland-protocols  wayland-utils  wl-clipboard  wlroots  #wf-recorder
       pavucontrol  pamixer  man-pages  man-pages-posix  brightnessctl  glib  sl  sbctl
       file  usbutils  mpv  imv  ripgrep  rdap  dig  nautilus  android-tools  tio  jq
-      dmidecode  i2c-tools  zip  unzip  tpm2-tools  sops  age  comma
+      dmidecode  i2c-tools  zip  unzip  tpm2-tools  sops  age  comma  iw
     ];
     sessionVariables = {
       NIXOS_OZONE_WL = "1";
