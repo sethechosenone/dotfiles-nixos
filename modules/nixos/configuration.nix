@@ -100,11 +100,26 @@
       addBootEntry = false; # we're doing it ourselves
     };
     plymouth.enable = true;
+    extraModprobeConfig = "options cfg80211 ieee80211_regdom=\"US\"";
   };
 
-  networking.networkmanager = {
-    enable = true;
-    plugins = with pkgs; [ networkmanager-openvpn ];
+  networking = {
+    networkmanager = {
+      enable = true;
+      plugins = with pkgs; [ networkmanager-openvpn ];
+    };
+    nat = {
+      enable = true;
+      internalInterfaces = [ "enp193s0f3u2u2" "wlp193s0f3u2u2" ];
+      externalInterface = "wlp1s0";
+    };
+    firewall = {
+      trustedInterfaces = [ "enp193s0f3u2u2" ];
+      interfaces."wlp193s0f3u2u2" = {
+        allowedUDPPorts = [ 53 67 ];
+        allowedTCPPorts = [ 53 ];
+      };
+    };
   };
 
   time.timeZone = "America/New_York";
@@ -135,6 +150,7 @@
   };
 
   hardware = {
+    wirelessRegulatoryDatabase = true;
     graphics.enable = true;
     bluetooth.enable = true;
     sane = {
@@ -151,7 +167,7 @@
       initialPassword = "change-me-after-install!"; # change this after first login!
       extraGroups = [
         "wheel"  "video"  "audio"  "networkmanager"
-        "lp"  "scanner"  "libvirtd"  "docker"
+        "lp"  "scanner"  "libvirtd"  "dialout"
         "adbusers"  "wireshark"  "kvm"  "tss"  "input"
       ] ++ lib.optionals (config.networking.hostName == "SA-PowerTower") [
         "i2c"
@@ -183,6 +199,7 @@
       pavucontrol  pamixer  man-pages  man-pages-posix  brightnessctl  glib  sl  sbctl
       file  usbutils  mpv  imv  ripgrep  rdap  dig  nautilus  android-tools  tio  jq
       dmidecode  i2c-tools  zip  unzip  tpm2-tools  sops  age  comma  libguestfs-with-appliance
+      iw
     ];
     sessionVariables = {
       NIXOS_OZONE_WL = "1";

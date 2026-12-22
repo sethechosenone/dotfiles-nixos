@@ -1,11 +1,19 @@
-{ pkgs, lib, ... }: {
+{ pkgs, lib, inputs, ... }: {
+  imports = [ inputs.nixos-hardware.nixosModules.raspberry-pi-3 ];
   boot = {
     loader.generic-extlinux-compatible.enable = true;
-    kernelPackages = pkgs.linuxPackages_rpi02w;
+    kernelPackages = lib.mkForce pkgs.linuxPackages;
     kernelModules = [ "g_cdc" ];
     kernelParams = [];
+    kernel.sysctl = {
+      "net.ipv4.ip_forward" = 1;
+      "net.ipv6.conf.all.forwarding" = 1;
+    };
   };
-  hardware.firmware = [ pkgs.raspberrypiWirelessFirmware ];
+  hardware = {
+    firmware = [ pkgs.raspberrypiWirelessFirmware ];
+    wirelessRegulatoryDatabase = true;
+  };
   sdImage = {
     compressImage = false;
     extraFirmwareConfig = {
@@ -40,7 +48,6 @@
       extraGroups = [
         "wheel"
         "networkmanager"
-        "docker"
       ]; # Enable 'sudo' for the user.
       packages = with pkgs; [
         tree
@@ -71,9 +78,27 @@
       address = "192.168.7.2";
       prefixLength = 24;
     }];
+    defaultGateway = {
+      address = "192.168.7.1";
+      interface = "usb0";
+    };
+    nameservers = [ "192.168.7.1" ];
     firewall = {
       enable = true;
       allowedTCPPorts = [ 22 ];
+      interfaces.wlan0 = {
+        allowedUDPPorts = [ 53 67 ];
+        allowedTCPPorts = [ 53 ];
+      };
+    };
+    networkmanager = {
+      enable = true;
+      unmanaged = [ "interface-name:usb0" ];
+    };
+    nat = {
+      enable = true;
+      internalInterfaces = [ "wlan0" ];
+      externalInterface = "usb0";
     };
   };
   console = {

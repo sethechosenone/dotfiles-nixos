@@ -2,11 +2,11 @@
   # imports = [ ../../modules/home/programs/neovim.nix ]; # uncomment after initial boot
   home.stateVersion = "23.11";
   programs = {
-    # eza = {               # uncomment after initial boot
-    #   enable = true;
-    #   enableZshIntegration = false;
-    # };
-    # bat.enable = true;  # uncomment after initial boot
+    eza = {               # uncomment after initial boot
+      enable = true;
+      enableZshIntegration = false;
+    };
+    bat.enable = true;  # uncomment after initial boot
     zsh = {
       enable = true;
       defaultKeymap = "emacs";
