@@ -79,6 +79,12 @@ in {
         "Mod+Shift+Alt+Up".move-column-to-workspace-up = {};
         "Mod+Shift+Alt+Down".move-column-to-workspace-down = {};
 
+        # monitors: Alt switches focus, Shift+Alt carries the column along
+        "Mod+Alt+Left".focus-monitor-left = {};
+        "Mod+Alt+Right".focus-monitor-right = {};
+        "Mod+Shift+Alt+Left".move-column-to-monitor-left = {};
+        "Mod+Shift+Alt+Right".move-column-to-monitor-right = {};
+
         # niri has no submaps, so resizing lives directly on Mod+Ctrl+arrows
         "Mod+Ctrl+Right".set-column-width = "+10";
         "Mod+Ctrl+Left".set-column-width = "-10";
@@ -141,7 +147,6 @@ in {
               { match._props.app-id = "^org\\.pulseaudio\\.pavucontrol$"; }
               { match._props.app-id = "^nm-connection-editor$"; }
               { match._props.app-id = "^\\.blueman-manager-wrapped$"; }
-              { match._props.app-id = "^\\.virt-manager-wrapped$"; }
               { match._props.app-id = "^QEMU$"; }
               { match._props.app-id = "^com\\.wayle\\.settings$"; }
               { match._props.app-id = "^steam$"; }
@@ -160,6 +165,7 @@ in {
             # or into the first without a resize; everything else opens at 1.0
             window-rule._children = [
               { match._props.app-id = "^kitty$"; }
+              { match._props.title = "^Virtual Machine Manager$"; }
               { default-column-width.proportion = 0.5; }
             ];
           }
