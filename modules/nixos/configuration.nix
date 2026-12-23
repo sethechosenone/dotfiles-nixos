@@ -67,6 +67,7 @@
   };
 
   boot = {
+    enableContainers = true;
     loader = {
       limine = {
         enable = true;
