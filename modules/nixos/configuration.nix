@@ -151,6 +151,7 @@
   };
 
   hardware = {
+    flipperzero.enable = builtins.elem config.networking.hostName [ "SA-Framework16" "SA-PowerTower" ];
     wirelessRegulatoryDatabase = true;
     graphics.enable = true;
     bluetooth.enable = true;
