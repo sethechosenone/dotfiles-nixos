@@ -20,77 +20,10 @@
 #        '';
 #      });
     })
-    (final: prev:
-    let
-      llamaCppSrc = prev.fetchFromGitHub {
-        owner = "ggml-org";
-        repo = "llama.cpp";
-        rev = "6f3a9f3dee3c27545371044a3a38005721ac8a8e";
-        hash = "sha256-bO1ucb/+vidj/EYzNCssotjte9NlVLdjC794jToNNeM=";
-      };
-      ollamaAttrs = oldAttrs: {
-        version = "0.30.6";
-        src = prev.fetchFromGitHub {
-          owner = "ollama";
-          repo = "ollama";
-          tag = "v0.30.6";
-          hash = "sha256-qO+Tsjg64QekGHNNiNy5YGSDoToGSnqiN5hN+0LCp4Q=";
-        };
-        vendorHash = "sha256-lZdGzGb9xRjTm1Rm7/wHjqM490gLznLEndmb4mNbCX0=";
-        postPatch = ''
-          substituteInPlace version/version.go \
-            --replace-fail 0.0.0 '0.30.6'
-          [ -d app ] && rm -r app || true
-          sed -i \
-            -e '/GIT_REPOSITORY.*ggml-org\/llama\.cpp/d' \
-            -e '/GIT_TAG.*OLLAMA_LLAMA_CPP_GIT_TAG/d' \
-            -e '/GIT_SHALLOW TRUE/d' \
-            -e '/PATCH_COMMAND.*OLLAMA_LLAMA_CPP_COMPAT_PATCH_COMMAND/d' \
-            cmake/local.cmake
-          sed -i 's/ExternalProject_Add(ollama-llama-cpp-source/ExternalProject_Add(ollama-llama-cpp-source\n    DOWNLOAD_COMMAND ""/' cmake/local.cmake
-        '';
-        preBuild = ''
-          llamaCppDir="$(mktemp -d)"
-          cp -r ${llamaCppSrc}/. "$llamaCppDir/"
-          chmod -R u+w "$llamaCppDir/"
-          ollamaCompatDir="$PWD/llama/compat"
-          tmpHome="$(mktemp -d)"
-          (
-            export HOME="$tmpHome"
-            export GIT_CONFIG_NOSYSTEM=1
-            cd "$llamaCppDir"
-            git init -q
-            git config user.email "nix@build"
-            git config user.name "Nix Build"
-            git add -A
-            git commit -q -m "vendor"
-            find "$ollamaCompatDir" -name "*.patch" | sort | while read -r pf; do
-              git apply --whitespace=nowarn "$pf"
-            done
-          )
-          export OLLAMA_LLAMA_CPP_SOURCE="$llamaCppDir"
-          cmake -B build \
-            -DOLLAMA_LLAMA_BACKENDS=cuda_v12 \
-            -DCMAKE_SKIP_BUILD_RPATH=ON \
-            -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
-            -DCMAKE_CUDA_ARCHITECTURES='89'
-          cmake --build build -j $NIX_BUILD_CORES
-        '';
-        preFixup = ''
-          find $out/lib/ollama -type f | while read -r f; do
-            patchelf --set-rpath '${final.stdenv.cc.cc.lib}/lib:$ORIGIN' "$f" 2>/dev/null || true
-          done
-        '';
-        ldflags = [
-          "-X=github.com/ollama/ollama/version.Version=0.30.6"
-          "-X=github.com/ollama/ollama/server.mode=release"
-        ];
-        doCheck = false;
-        doInstallCheck = false;
-      };
-    in {
-      ollama = prev.ollama.overrideAttrs ollamaAttrs;
-      ollama-cuda = prev.ollama-cuda.overrideAttrs ollamaAttrs;
+    # Build CUDA kernels only for the RTX 4080 (sm_89) instead of every arch;
+    # the default builds all of them and gets OOM killed.
+    (final: prev: {
+      ollama-cuda = prev.ollama-cuda.override { cudaArches = [ "sm_89" ]; };
     })
   ];
   services = {

@@ -1,6 +1,6 @@
 {
   programs.nixcord = {
     enable = true;
-    discord.vencord.enable = true;
+    discord.electron.enable = true;
   };
 }
